@@ -1,0 +1,22 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="DemoApp.App">
+    <Application.Styles>
+        <FluentTheme />
+        <Style Selector="Window">
+            <Setter Property="FontFamily" Value="Comic Sans MS"/>
+            <Setter Property="Background" Value="#FFFFFF"/>
+        </Style>
+        <Style Selector="Border.ProductItem">
+            <Setter Property="Background" Value="#ABCFCE"/>
+            <Setter Property="BorderBrush" Value="#546F94"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="CornerRadius" Value="5"/>
+            <Setter Property="Padding" Value="10"/>
+        </Style>
+        <Style Selector="Button">
+            <Setter Property="Background" Value="#546F94"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+        </Style>
+    </Application.Styles>
+</Application>

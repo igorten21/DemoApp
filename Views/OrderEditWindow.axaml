@@ -1,0 +1,36 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="DemoApp.Views.OrderEditWindow"
+        x:CompileBindings="False"
+        Title="Редактирование заказа" Width="400" Height="450" WindowStartupLocation="CenterOwner">
+    <StackPanel Margin="20" Spacing="10">
+        <TextBlock Text="Артикул заказа:"/>
+        <TextBox x:Name="ArticleTb"/>
+
+        <TextBlock Text="Статус заказа:"/>
+        <ComboBox x:Name="StatusCb" HorizontalAlignment="Stretch">
+            <ComboBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding Name}"/>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+
+        <TextBlock Text="Пункт выдачи:"/>
+        <ComboBox x:Name="PickupCb" HorizontalAlignment="Stretch">
+            <ComboBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding Address}"/>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+
+        <TextBlock Text="Дата заказа:"/>
+        <DatePicker x:Name="OrderDatePicker"/>
+
+        <TextBlock Text="Дата доставки:"/>
+        <DatePicker x:Name="DeliveryDatePicker"/>
+
+        <Button Content="Сохранить" Click="Save_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="0,20,0,0" Classes="Accent"/>
+    </StackPanel>
+</Window>

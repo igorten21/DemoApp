@@ -1,0 +1,47 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="DemoApp.Views.MainWindow"
+        x:CompileBindings="False"
+        Title="Товары" Width="1000" Height="700">
+    <Grid RowDefinitions="Auto, *">
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10" Spacing="10">
+            <TextBox Width="200" PlaceholderText="Поиск..." Text="{Binding SearchText}"/>
+            <ComboBox ItemsSource="{Binding SortOptions}" SelectedItem="{Binding SelectedSort}"/>
+            <ComboBox ItemsSource="{Binding Suppliers}" SelectedItem="{Binding SelectedSupplier}"/>
+            <TextBlock Text="{Binding UserFullName}" VerticalAlignment="Center" Margin="20,0,0,0"/>
+            <Button Content="Выход" Command="{Binding LogoutCommand}"/>
+        </StackPanel>
+
+        <ListBox Grid.Row="1" ItemsSource="{Binding FilteredProducts}" Margin="10">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border Classes="ProductItem" Background="{Binding RowBackground}">
+                        <Grid ColumnDefinitions="150, *">
+                            <Image Source="{Binding ImagePath}" Width="150" Height="150" Grid.Column="0"/>
+                            <StackPanel Grid.Column="1" Margin="15,0,0,0" Spacing="5">
+                                <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="18"/>
+                                <TextBlock Text="{Binding Category}"/>
+                                <TextBlock Text="{Binding Description}" TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding Manufacturer}"/>
+                                <TextBlock Text="{Binding Supplier}"/>
+                                
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <TextBlock Text="{Binding Price}" 
+                                               IsVisible="{Binding HasDiscount}" 
+                                               TextDecorations="Strikethrough" 
+                                               Foreground="Red"/>
+                                    <TextBlock Text="{Binding ActualPrice}" 
+                                               FontWeight="Bold"/>
+                                </StackPanel>
+
+                                <TextBlock Text="{Binding Unit}"/>
+                                <TextBlock Text="{Binding StockQuantity, StringFormat='На складе: {0}'}"/>
+                                <TextBlock Text="{Binding Discount, StringFormat='Скидка: {0}%'}" IsVisible="{Binding HasDiscount}"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </Grid>
+</Window>
